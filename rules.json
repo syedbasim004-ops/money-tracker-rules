@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "note": "Bank formats and default category keywords. Nothing personal goes in this file.",
+  "sources": [
+    { "id": "meezan",  "account": "Meezan",  "apps": ["meezan"],  "sms": [],        "bankCodes": ["MEZN"] },
+    { "id": "raqami",  "account": "Raqami",  "apps": [],          "sms": ["80040"], "bankCodes": ["RQMI"], "ignoreApps": ["raqami"] },
+    { "id": "sadapay", "account": "SadaPay", "apps": ["sadapay"], "sms": [],        "bankCodes": ["SADA"], "noOutAlerts": true },
+    { "id": "nayapay", "account": "NayaPay", "apps": ["nayapay"], "sms": [],        "bankCodes": ["NAYA"] }
+  ],
+  "knownAccounts": ["JazzCash", "Easypaisa", "HBL", "UBL", "MCB", "Bank Alfalah", "Allied Bank", "Bank Al Habib", "Faysal Bank", "Standard Chartered"],
+  "investmentCodes": ["CDCP"],
+  "formats": [
+    { "source": "nayapay", "dir": "In",  "kind": "",     "pattern": "Rs\\.?\\s*(?<amount>[\\d,]+(?:\\.\\d+)?)\\s+received from\\s+(?<name>.+?)\\.(?:\\s|$)" },
+    { "source": "nayapay", "dir": "Out", "kind": "bill", "pattern": "paid Rs\\.?\\s*(?<amount>[\\d,]+(?:\\.\\d+)?)\\s+to\\s+(?<name>.+?)\\.(?:\\s|$)" },
+    { "source": "nayapay", "dir": "Out", "kind": "",     "pattern": "Rs\\.?\\s*(?<amount>[\\d,]+(?:\\.\\d+)?)\\s+sent to\\s+(?<name>.+?)\\.(?:\\s|$)" },
+    { "source": "sadapay", "dir": "In",  "kind": "",     "pattern": "(?<name>.+?)\\s+sent you PKR\\s*(?<amount>[\\d,]+(?:\\.\\d+)?)" },
+    { "source": "raqami",  "dir": "In",  "kind": "",     "pattern": "PKR\\s*(?<amount>[\\d,]+(?:\\.\\d+)?)\\s+received from\\s+(?<name>.+?)\\s*\\(\\*\\*(?<digits>\\d{4})\\)" },
+    { "source": "raqami",  "dir": "Out", "kind": "",     "pattern": "PKR\\s*(?<amount>[\\d,]+(?:\\.\\d+)?)\\s+sent to\\s+(?<name>.+?)\\s*(?:Raast ID\\s*)?\\(\\*\\*(?<digits>\\d{4})\\)" },
+    { "source": "raqami",  "dir": "Out", "kind": "card", "pattern": "PKR\\s*(?<amount>[\\d,]+(?:\\.\\d+)?)\\s+was paid at\\s+(?<name>.+?)\\s+on\\s+\\d{1,2}-\\w{3}-\\d{4}" },
+    { "source": "meezan",  "dir": "In",  "kind": "",     "pattern": "PKR\\s*(?<amount>[\\d,]+(?:\\.\\d+)?)\\s+received from\\s+(?<name>.+?)\\s+(?:AC#|PK\\d{2})" },
+    { "source": "meezan",  "dir": "Out", "kind": "",     "pattern": "PKR\\s*(?<amount>[\\d,]+(?:\\.\\d+)?)\\s+sent to\\s+(?<name>.+?)\\s+(?:AC#|PK\\d{2})" }
+  ],
+  "categories": {
+    "netflix": "Subscriptions", "spotify": "Subscriptions", "youtube": "Subscriptions",
+    "stormfiber": "Internet", "ptcl": "Internet", "nayatel": "Internet",
+    "ssgc": "Gas", "sngpl": "Gas", "k-electric": "Electricity", "kwsb": "Water",
+    "jazz": "Mobile", "ufone": "Mobile", "zong": "Mobile", "telenor": "Mobile",
+    "foodpanda": "Food", "careem": "Transport", "uber": "Transport", "indrive": "Transport",
+    "daraz": "Shopping"
+  },
+  "categoryList": ["Food", "Groceries", "Transport", "Shopping", "Bills", "Electricity", "Gas", "Water", "Internet", "Mobile", "Subscriptions", "Health", "Education", "Entertainment", "Family", "Gifts", "Rent", "Investment", "Salary", "Freelance", "Other"]
+}
